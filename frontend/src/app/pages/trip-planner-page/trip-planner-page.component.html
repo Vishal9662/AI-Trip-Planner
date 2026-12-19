@@ -1,0 +1,113 @@
+<div class="trip-page">
+  <!-- <section class="hero-banner" [class.hero-full]="!showPlanner()">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-avatar">✈</div>
+      <p class="hero-eyebrow">Your personal AI trip planner</p>
+      <h2 class="hero-title">
+        Tell me your travel style and budget,
+        <span class="hero-highlight">and I'll design a trip for you.</span>
+      </h2>
+      <button class="hero-cta" type="button" (click)="scrollToPlanner()">
+        Start planning
+      </button>
+    </div>
+  </section> -->
+
+  <div class="planner-wrapper" [class.expanded]="trip()">
+    <section class="form-section">
+      <div class="form-card">
+        <h2>Plan your next escape</h2>
+        <p class="subtitle">
+          Share a few details about your journey and Wander will craft a smart, day‑by‑day itinerary.
+        </p>
+
+        <form (ngSubmit)="createTrip()" class="trip-form">
+          <div class="form-group">
+            <label for="from">From</label>
+            <input id="from" [(ngModel)]="fromLocation" name="fromLocation" placeholder="City or airport" required />
+          </div>
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input id="destination" [(ngModel)]="destination" name="destination" placeholder="City or airport" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fromDate">Start date</label>
+              <input id="fromDate" type="date" [(ngModel)]="fromDate" name="fromDate" required />
+            </div>
+            <div class="form-group">
+              <label for="toDate">End date</label>
+              <input id="toDate" type="date" [(ngModel)]="toDate" name="toDate" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="budget">Budget</label>
+              <select id="budget" [(ngModel)]="budgetPreference" name="budgetPreference">
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="travelers">Travelers</label>
+              <input id="travelers" type="number" min="1" [(ngModel)]="travelerCount" name="travelerCount" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="transport">Transport</label>
+              <select id="transport" [(ngModel)]="transportPreference" name="transportPreference">
+                <option value="FLIGHT">Flight</option>
+                <option value="TRAIN">Train</option>
+                <option value="BUS">Bus</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="accommodation">Stay</label>
+              <select id="accommodation" [(ngModel)]="accommodationPreference" name="accommodationPreference">
+                <option value="BUDGET">Budget</option>
+                <option value="STANDARD">Standard</option>
+                <option value="LUXURY">Luxury</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" [disabled]="loading()">
+            {{ trip() ? 'Update trip' : 'Create trip' }}
+          </button>
+        </form>
+
+        <div *ngIf="trip()" class="form-actions">
+          <button type="button" class="btn-secondary" (click)="generateItinerary()" [disabled]="loading()">
+            {{ itinerary() ? 'Regenerate itinerary' : 'Generate itinerary with AI' }}
+          </button>
+        </div>
+        <p *ngIf="error()" class="error-msg">{{ error() }}</p>
+      </div>
+    </section>
+
+    <section class="output-section" *ngIf="trip()">
+      <div class="output-card">
+        <app-travel-options-panel
+          [tripId]="trip()?.tripId"
+          (itineraryChange)="onItineraryUpdated($event)">
+        </app-travel-options-panel>
+      </div>
+      <div class="output-top">
+        <app-itinerary-timeline
+          [itinerary]="itinerary()"
+          [trip]="trip()"
+          (itineraryChange)="onItineraryUpdated($event)">
+        </app-itinerary-timeline>
+      </div>
+      <!-- <div class="output-bottom">
+        <app-chatbot-panel
+          [trip]="trip()"
+          [itinerary]="itinerary()"
+          (itineraryChange)="onItineraryUpdated($event)">
+        </app-chatbot-panel>
+      </div> -->
+    </section>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+<div class="panel">
+  <div class="panel-header">
+    <div class="title">
+      <h3>Real-time suggestions</h3>
+      <p class="subtitle" *ngIf="data() as d">{{ d.message }}</p>
+      <p class="subtitle" *ngIf="!data()">For your trip, here are the available options.</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab() === 'flights'" (click)="setTab('flights')">
+      <span class="tab-icon">✈</span>
+      Flights
+    </button>
+    <button class="tab" [class.active]="activeTab() === 'trains'" (click)="setTab('trains')">
+      <span class="tab-icon">🚆</span>
+      Trains
+    </button>
+    <button class="tab" [class.active]="activeTab() === 'buses'" (click)="setTab('buses')">
+      <span class="tab-icon">🚌</span>
+      Buses
+    </button>
+    <button class="tab" [class.active]="activeTab() === 'hotels'" (click)="setTab('hotels')">
+      <span class="tab-icon">🏨</span>
+      Hotels
+    </button>
+  </div>
+
+  <div class="content">
+    <div *ngIf="loading()" class="state">Loading options…</div>
+    <div *ngIf="error()" class="state error">{{ error() }}</div>
+
+    <ng-container *ngIf="!loading() && !error() && data() as d">
+      <ng-container [ngSwitch]="activeTab()">
+        <div *ngSwitchCase="'flights'">
+          <div class="table" *ngIf="d.flights?.length; else emptyFlights">
+            <div class="row head">
+              <div>Airline</div><div>Departure</div><div>Arrival</div><div>Duration</div><div>Price</div><div>Availability</div>
+            </div>
+            <div class="row" *ngFor="let o of d.flights" [class.selected]="selectedTransport() === o">
+              <div class="provider">
+                <span class="card-icon">✈</span>
+                <span>{{ o.provider }}</span>
+              </div>
+              <div>{{ o.departAt || '—' }}</div>
+              <div>{{ o.arriveAt || '—' }}</div>
+              <div>{{ formatDuration(o.durationMinutes) }}</div>
+              <div class="price">{{ formatPrice(o.priceAmount, o.priceCurrency) }}</div>
+              <div class="avail">{{ o.availability || '—' }}</div>
+              <div class="actions">
+                <button type="button" class="select-btn" (click)="selectTransport(o)">Select</button>
+              </div>
+            </div>
+          </div>
+          <ng-template #emptyFlights><div class="state">No flight options found.</div></ng-template>
+        </div>
+
+        <div *ngSwitchCase="'trains'">
+          <div class="table" *ngIf="d.trains?.length; else emptyTrains">
+            <div class="row head">
+              <div>Train</div><div>Departure</div><div>Arrival</div><div>Duration</div><div>Price</div><div>Availability</div>
+            </div>
+            <div class="row" *ngFor="let o of d.trains" [class.selected]="selectedTransport() === o">
+              <div class="provider">
+                <span class="card-icon">🚆</span>
+                <span>{{ o.provider }}</span>
+              </div>
+              <div>{{ o.departAt || '—' }}</div>
+              <div>{{ o.arriveAt || '—' }}</div>
+              <div>{{ formatDuration(o.durationMinutes) }}</div>
+              <div class="price">{{ formatPrice(o.priceAmount, o.priceCurrency) }}</div>
+              <div class="avail">{{ o.availability || '—' }}</div>
+              <div class="actions">
+                <button type="button" class="select-btn" (click)="selectTransport(o)">Select</button>
+              </div>
+            </div>
+          </div>
+          <ng-template #emptyTrains><div class="state">No train options found.</div></ng-template>
+        </div>
+
+        <div *ngSwitchCase="'buses'">
+          <div class="table" *ngIf="d.buses?.length; else emptyBuses">
+            <div class="row head">
+              <div>Operator</div><div>Departure</div><div>Arrival</div><div>Duration</div><div>Price</div><div>Availability</div>
+            </div>
+            <div class="row" *ngFor="let o of d.buses" [class.selected]="selectedTransport() === o">
+              <div class="provider">
+                <span class="card-icon">🚌</span>
+                <span>{{ o.provider }}</span>
+              </div>
+              <div>{{ o.departAt || '—' }}</div>
+              <div>{{ o.arriveAt || '—' }}</div>
+              <div>{{ formatDuration(o.durationMinutes) }}</div>
+              <div class="price">{{ formatPrice(o.priceAmount, o.priceCurrency) }}</div>
+              <div class="avail">{{ o.availability || '—' }}</div>
+              <div class="actions">
+                <button type="button" class="select-btn" (click)="selectTransport(o)">Select</button>
+              </div>
+            </div>
+          </div>
+          <ng-template #emptyBuses><div class="state">No bus options found.</div></ng-template>
+        </div>
+
+        <div *ngSwitchCase="'hotels'">
+          <div class="table hotels" *ngIf="d.hotels?.length; else emptyHotels">
+            <div class="row head">
+              <div>Hotel</div><div>Location</div><div>Price / night</div><div>Rating</div><div>Availability</div>
+            </div>
+            <div class="row" *ngFor="let h of d.hotels" [class.selected]="selectedHotel() === h">
+              <div class="provider">
+                <span class="card-icon">🏨</span>
+                <span>{{ h.hotelName }}</span>
+              </div>
+              <div>{{ h.address || h.location || '—' }}</div>
+              <div class="price">{{ formatPrice(h.pricePerNight, h.currency) }}</div>
+              <div>{{ h.rating || '—' }}</div>
+              <div class="avail">{{ h.availability || '—' }}</div>
+              <div class="actions">
+                <button type="button" class="select-btn" (click)="selectHotel(h)">Select</button>
+              </div>
+            </div>
+          </div>
+          <ng-template #emptyHotels><div class="state">No hotel options found.</div></ng-template>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <div class="footer">
+    <div class="summary">
+      <span *ngIf="selectedTransport()">Transport selected</span>
+      <span *ngIf="selectedHotel()"> • Hotel selected</span>
+      <span *ngIf="!selectedTransport()">Select at least one transport option to generate an itinerary.</span>
+    </div>
+    <button
+      class="btn primary"
+      type="button"
+      (click)="confirmSelection()"
+      [disabled]="!selectedTransport() || saving() || !tripId">
+      {{ saving() ? 'Generating…' : 'Use selection and generate itinerary' }}
+    </button>
+  </div>
+</div>
+

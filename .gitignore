@@ -1,0 +1,56 @@
+# ==============================
+# Backend - Java / Maven
+# ==============================
+backend/target/
+**/target/
+*.class
+
+# ==============================
+# Frontend - Angular / Node.js
+# ==============================
+frontend/node_modules/
+**/node_modules/
+
+frontend/.angular/
+**/.angular/
+
+frontend/dist/
+**/dist/
+
+frontend/coverage/
+**/coverage/
+
+# ==============================
+# IDE files
+# ==============================
+.idea/
+**/.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# ==============================
+# Environment / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+application-local.properties
+application-local.yml
+
+# ==============================
+# Logs / Temporary files
+# ==============================
+*.log
+*.tmp
+tmp/
+temp/
+
+# ==============================
+# OS files
+# ==============================
+.DS_Store
+Thumbs.db

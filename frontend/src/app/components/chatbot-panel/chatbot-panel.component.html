@@ -1,0 +1,18 @@
+<div class="chat-panel">
+  <h3>Itinerary Assistant</h3>
+  <div class="messages">
+    <div *ngFor="let m of messages" [ngClass]="m.role">
+      <div class="bubble">
+        {{ m.content }}
+      </div>
+    </div>
+    <div *ngIf="loading" class="assistant">
+      <div class="bubble muted">Thinking…</div>
+    </div>
+  </div>
+  <form (ngSubmit)="send()" class="input-row">
+    <input [(ngModel)]="input" name="input"
+           placeholder='e.g. "Move day 3 activities to day 1"' />
+    <button type="submit" [disabled]="loading || !trip">Send</button>
+  </form>
+</div>

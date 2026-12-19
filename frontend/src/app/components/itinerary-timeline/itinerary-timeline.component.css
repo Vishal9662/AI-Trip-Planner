@@ -1,0 +1,226 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 1.10rem;
+  line-height: 1.6;
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg-card) 100%);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--color-border);
+}
+
+.empty-icon {
+  font-size: 2.75rem;
+  margin-bottom: 0.85rem;
+  opacity: 0.85;
+  display: block;
+}
+
+.empty-state p {
+  margin: 0;
+  max-width: 320px;
+}
+
+h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.drag-hint {
+  font-weight: 500;
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+  margin-left: 0.35rem;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 0.5rem;
+}
+
+.day-card {
+  display: flex;
+  gap: 0.75rem;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.day-card:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.day-card.cdk-drag-dragging {
+  opacity: 0.95;
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+  z-index: 10;
+}
+
+.day-card.cdk-drag-placeholder {
+  opacity: 0.35;
+  border: 2px dashed var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.day-drag-handle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-soft);
+  cursor: grab;
+  font-size: 1rem;
+  letter-spacing: -2px;
+  user-select: none;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+}
+
+.day-drag-handle:active {
+  cursor: grabbing;
+}
+
+.day-card:hover .day-drag-handle {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.day-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.day-number {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.01em;
+}
+
+.day-date {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.day-body {
+  margin-top: 0.35rem;
+}
+
+.section h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: var(--color-text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.day-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: none;
+}
+
+.day-card ul li {
+  position: relative;
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.day-card ul li::before {
+  content: '•';
+  position: absolute;
+  left: -0.5rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.day-card ul li strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.activity-header {
+  margin-bottom: 0.25rem;
+}
+
+.activity-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.activity-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.activity-place {
+  margin-top: 0.15rem;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.activity-body {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.activity-text {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--color-text);
+}
+
+.activity-text.muted {
+  color: var(--color-text-muted);
+}
+
+.activity-text .label,
+.activity-place .label {
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.muted {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0.15rem 0 0 0;
+  font-weight: 500;
+}

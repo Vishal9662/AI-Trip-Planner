@@ -1,0 +1,76 @@
+<div *ngIf="!itinerary" class="empty-state">
+  <span class="empty-icon" aria-hidden="true">🗺</span>
+  <p>No itinerary yet. Create a trip above, then click <strong>Generate itinerary with AI</strong> to build your day-by-day plan.</p>
+</div>
+
+<div *ngIf="itinerary">
+  <h3>Your itinerary <span class="drag-hint">— drag days to reorder</span></h3>
+  <div
+    class="day-list"
+    cdkDropList
+    (cdkDropListDropped)="drop($event)">
+    <div
+      class="day-card"
+      *ngFor="let day of itinerary.days; let i = index"
+      cdkDrag>
+      <div class="day-drag-handle" cdkDragHandle title="Drag to reorder">⋮⋮</div>
+      <div class="day-content">
+        <div class="day-header">
+          <span class="day-number">Day {{ day.dayNumber }}</span>
+          <span class="day-date">{{ day.date }}</span>
+        </div>
+        <div class="day-body">
+          <div class="section">
+            <h4>Activities</h4>
+            <ul *ngIf="day.activities?.length; else noActivities">
+              <li *ngFor="let a of day.activities">
+                <div class="activity-header">
+                  <div class="activity-title-row">
+                    <strong>{{ a.title }}</strong>
+                    <span class="activity-time" *ngIf="a.time">
+                      · {{ a.time }}
+                    </span>
+                  </div>
+                  <div class="activity-place" *ngIf="a.placeName || a.location">
+                    <span class="label">Place:</span>
+                    <span>{{ a.placeName || a.location }}</span>
+                  </div>
+                </div>
+
+                <div class="activity-body">
+                  <p class="activity-text" *ngIf="a.description">
+                    <span class="label">Description:</span>
+                    <span>{{ a.description }}</span>
+                  </p>
+
+                  <p class="activity-text" *ngIf="a.whatsSpecial">
+                    <span class="label">What&apos;s special:</span>
+                    <span>{{ a.whatsSpecial }}</span>
+                  </p>
+
+                  <p class="activity-text" *ngIf="a.highlights">
+                    <span class="label">Highlights:</span>
+                    <span>{{ a.highlights }}</span>
+                  </p>
+
+                  <p class="activity-text muted" *ngIf="a.recommendedTime">
+                    <span class="label">Recommended time:</span>
+                    <span>{{ a.recommendedTime }}</span>
+                  </p>
+
+                  <hr>
+                  <p class="muted" *ngIf="!a.description && !a.whatsSpecial && !a.highlights && !a.recommendedTime && a.location">
+                    {{ a.location }}
+                  </p>
+                </div>
+              </li>
+            </ul>
+            <ng-template #noActivities>
+              <p class="muted">No activities.</p>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
